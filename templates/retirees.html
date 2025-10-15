@@ -2,27 +2,27 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <title>قسم المتقاعدين</title>
+  <title>section des retraites</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>🎖 قائمة المتقاعدين</h1>
+  <h1>🎖 liste des employes</h1>
 
   <form action="/add_retiree" method="post">
-    <input type="text" name="name" placeholder="الاسم" required>
-    <input type="number" name="age" placeholder="العمر" required>
+    <input type="text" name="name" placeholder="nom" required>
+    <input type="number" name="age" placeholder="age" required>
     <input type="date" name="retirement_date" required>
-    <button type="submit">➕ إضافة</button>
+    <button type="submit">➕ ajouter</button>
   </form>
 
   <table>
     <tr>
       <th>ID</th>
-      <th>الاسم</th>
-      <th>العمر</th>
-      <th>تاريخ التقاعد</th>
-      <th>تاريخ الإضافة</th>
-      <th>حذف</th>
+      <th>nom</th>
+      <th>age</th>
+      <th>Date de retraite</th>
+      <th>Date d'ajout</th>
+      <th>supprimer</th>
     </tr>
     {% for r in retirees %}
     <tr>
@@ -36,6 +36,6 @@
     {% endfor %}
   </table>
 
-  <a href="/">⬅ العودة للرئيسية</a>
+  <a href="/">⬅ Retour à la page principale</a>
 </body>
 </html>
