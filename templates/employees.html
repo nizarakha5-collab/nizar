@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>قسم الموظفين</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>📋 قائمة الموظفين</h1>
+
+  <form action="/add_employee" method="post">
+    <input type="text" name="name" placeholder="الاسم" required>
+    <input type="number" name="age" placeholder="العمر" required>
+    <input type="text" name="position" placeholder="المنصب" required>
+    <button type="submit">➕ إضافة</button>
+  </form>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>الاسم</th>
+      <th>العمر</th>
+      <th>المنصب</th>
+      <th>تاريخ الإضافة</th>
+      <th>حذف</th>
+    </tr>
+    {% for e in employees %}
+    <tr>
+      <td>{{ e.id }}</td>
+      <td>{{ e.name }}</td>
+      <td>{{ e.age }}</td>
+      <td>{{ e.position }}</td>
+      <td>{{ e.date_added }}</td>
+      <td><a href="/delete_employee/{{ e.id }}">❌</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="/">⬅ العودة للرئيسية</a>
+</body>
+</html>
